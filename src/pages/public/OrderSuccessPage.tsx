@@ -11,7 +11,7 @@ export function OrderSuccessPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 text-center md:px-6">
-      <PageMeta title="Order Received | Salveo" />
+      <PageMeta title="Order Received | Salveo" path={`/order-success/${id}`} noindex />
       <h1 className="text-3xl font-bold text-deep">Thank You for Your Order!</h1>
       <p className="mt-3 text-muted">
         Your order has been received. Please prepare cash on delivery for the total below.

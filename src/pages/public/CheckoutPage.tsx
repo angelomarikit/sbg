@@ -119,7 +119,7 @@ export function CheckoutPage() {
 
   return (
     <>
-      <PageMeta title="Checkout | Salveo" />
+      <PageMeta title="Checkout | Salveo" path="/checkout" noindex />
       <div className="min-h-screen bg-gradient-to-b from-fresh/40 to-white">
         <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
           <Button asChild variant="ghost" className="mb-4 -ml-2 gap-2">

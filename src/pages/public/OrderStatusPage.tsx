@@ -42,7 +42,7 @@ export function OrderStatusPage() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12 md:px-6">
-      <PageMeta title="Order Status | Salveo" />
+      <PageMeta title="Order Status | Salveo" noindex />
       <h1 className="text-2xl font-bold text-deep">Check Order Status</h1>
       <p className="mt-2 text-sm text-muted">
         Enter your order reference and the mobile number used during checkout.

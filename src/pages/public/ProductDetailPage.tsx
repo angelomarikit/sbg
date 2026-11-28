@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DISCLAIMERS } from "@/config/theme";
 import { resolveAssetUrl, localAssets } from "@/config/assets";
+import { getSiteOrigin, toAbsoluteUrl } from "@/config/site";
 import { formatPHP } from "@/lib/formatting/currency";
 import { setCheckoutFromProduct } from "@/features/checkout/checkoutSession";
 import {
@@ -50,6 +51,33 @@ export function ProductDetailPage() {
       },
     ];
   }, [data?.images, product]);
+
+  const productJsonLd = useMemo(() => {
+    if (!product) return null;
+    const image = resolveAssetUrl(product.primary_image_url, localAssets.products.product2);
+    const url = `${getSiteOrigin()}/products/${product.slug}`;
+    const price = getEffectivePrice(product);
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      description: product.short_description ?? product.description,
+      image: toAbsoluteUrl(image),
+      sku: product.sku,
+      url,
+      brand: { "@type": "Brand", name: "Salveo" },
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "PHP",
+        price,
+        availability:
+          product.stock_quantity > 0
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+        url,
+      },
+    };
+  }, [product]);
 
   const related = (allProducts ?? [])
     .filter((p) => p.slug !== slug && p.category_id === product?.category_id)
@@ -95,7 +123,14 @@ export function ProductDetailPage() {
 
   return (
     <>
-      <PageMeta title={`${product.name} | Salveo`} description={product.short_description ?? undefined} />
+      <PageMeta
+        title={`${product.name} | Salveo Barley Grass`}
+        description={product.short_description ?? undefined}
+        image={gallery[0]}
+        ogType="product"
+        path={`/products/${product.slug}`}
+        jsonLd={productJsonLd ?? undefined}
+      />
       <div className="bg-gradient-to-b from-fresh/60 via-fresh/25 to-white">
         <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
           <Button asChild variant="ghost" size="sm" className="mb-4 -ml-2">

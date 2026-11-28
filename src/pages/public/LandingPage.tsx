@@ -95,8 +95,9 @@ export function LandingPage() {
   return (
     <>
       <PageMeta
-        title={settings?.seo_default_title ?? "Salveo Barley Grass"}
+        title={settings?.seo_default_title ?? "Salveo Barley Grass | Choose Salveo for Everyday Wellness"}
         description={settings?.seo_default_description ?? undefined}
+        path="/"
       />
 
       <section className="border-b border-border bg-gradient-to-br from-white via-fresh/30 to-white">

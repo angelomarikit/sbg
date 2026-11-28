@@ -1,3 +1,6 @@
+/** Public production origin. Used for canonical URLs, Open Graph, robots, and the sitemap. */
+export const SITE_URL = "https://www.barleysalveo.com";
+
 /** Default social / Open Graph preview image (Ivana Alawi promo banner). */
 export const DEFAULT_OG_IMAGE_PATH = "/assets/og/og-share.jpg";
 
@@ -15,8 +18,7 @@ export const SALVEO_APP_REGISTER_LABEL = "Register here";
 export function getSiteOrigin(): string {
   const fromEnv = import.meta.env.VITE_SITE_URL?.replace(/\/$/, "");
   if (fromEnv) return fromEnv;
-  if (typeof window !== "undefined") return window.location.origin;
-  return "";
+  return SITE_URL;
 }
 
 /** Absolute URL required for og:image and Twitter cards. */

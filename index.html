@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/brand/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#269E16" />
+    <link rel="canonical" href="__SITE_URL__/" />
     <meta
       name="description"
       content="Authorized Salveo Barley Grass affiliate — explore products, packages, and order with local assistance."
@@ -15,8 +18,10 @@
       content="Authorized Salveo Barley Grass affiliate — explore products, packages, and order with local assistance."
     />
     <meta property="og:image" content="__OG_IMAGE__" />
+    <meta property="og:url" content="__SITE_URL__/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Salveo Barley Grass" />
+    <meta property="og:locale" content="en_PH" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Salveo Barley Grass | Choose Salveo for Everyday Wellness" />
     <meta
@@ -24,9 +29,43 @@
       content="Authorized Salveo Barley Grass affiliate — explore products, packages, and order with local assistance."
     />
     <meta name="twitter:image" content="__OG_IMAGE__" />
+    <script type="application/ld+json" id="site-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Salveo Barley Grass",
+            "url": "__SITE_URL__/",
+            "description": "Authorized Salveo Barley Grass affiliate — explore products, packages, and order with local assistance."
+          },
+          {
+            "@type": "Organization",
+            "name": "Salveo Barley Grass",
+            "url": "__SITE_URL__/",
+            "logo": "__SITE_URL__/assets/brand/logo.png"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Salveo Barley Grass</h1>
+      <p>
+        Authorized Salveo Barley Grass affiliate. Explore products, packages, and order with local assistance.
+      </p>
+      <ul>
+        <li><a href="__SITE_URL__/products/sbg-on-the-go-12">SBG On The Go — 12 Sachets</a></li>
+        <li><a href="__SITE_URL__/products/sbg-capsules-120">SBG Capsules — 120 Veggie Caps</a></li>
+        <li><a href="__SITE_URL__/products/sbg-trial-pack-80g">SBG Trial Pack — 80g</a></li>
+        <li><a href="__SITE_URL__/products/sbg-powder-jar-240g">SBG Powder Jar — 240g</a></li>
+        <li><a href="__SITE_URL__/products/krio-krill-oil-60">Krio Pure Antarctic Krill Oil</a></li>
+        <li><a href="__SITE_URL__/products/theocobar-250g">Theocobar — 250g</a></li>
+        <li><a href="__SITE_URL__/products/zap-trace-minerals-60ml">Zap Trace Minerals — 60ml</a></li>
+      </ul>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

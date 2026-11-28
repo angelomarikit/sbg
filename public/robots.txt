@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /checkout
+Disallow: /order-success
+Disallow: /order-status
 
-Sitemap: /sitemap.xml
+Sitemap: https://www.barleysalveo.com/sitemap.xml
